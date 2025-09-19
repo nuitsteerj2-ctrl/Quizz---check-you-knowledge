@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 50px;
+    }
+    .quiz-box {
+      max-width: 400px;
+      padding: 20px;
+      border: 2px solid #444;
+      border-radius: 10px;
+      background: #f9f9f9;
+    }
+    .question {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    .options label {
+      display: block;
+      margin-bottom: 8px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 15px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <div class="question">
+      Q1. Which organelle is called the powerhouse of the cell?
+    </div>
+    <div class="options">
+      <label><input type="radio" name="q1" value="a"> Nucleus</label>
+      <label><input type="radio" name="q1" value="b"> Ribosome</label>
+      <label><input type="radio" name="q1" value="c"> Mitochondria</label>
+      <label><input type="radio" name="q1" value="d"> Endoplasmic Reticulum</label>
+    </div>
+    <button onclick="checkAnswer()">Submit</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkAnswer() {
+      const answer = document.querySelector('input[name="q1"]:checked');
+      if (!answer) {
+        document.getElementById("result").innerText = "Please select an option!";
+        return;
+      }
+      if (answer.value === "c") {
+        document.getElementById("result").innerText = "✅ Correct! Mitochondria is the powerhouse of the cell.";
+      } else {
+        document.getElementById("result").innerText = "❌ Incorrect. The correct answer is Mitochondria.";
+      }
+    }
+  </script>
+</body>
+</html>
